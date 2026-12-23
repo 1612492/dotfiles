@@ -91,28 +91,11 @@ install_zsh_plugins() {
     fi
 }
 
-# Install Tmux Plugin Manager and plugins
-install_tpm() {
-    if [ -d "$HOME/.tmux/plugins/tpm" ]; then
-        print_status "Tmux Plugin Manager is already installed"
-    else
-        print_warning "Installing Tmux Plugin Manager..."
-        git clone https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
-        print_status "Tmux Plugin Manager installed"
-    fi
-
-    # Install tmux plugins
-    print_warning "Installing tmux plugins..."
-    tmux source-file "$HOME/.tmux.conf"
-    "$HOME/.tmux/plugins/tpm/bin/install_plugins"
-    print_status "Tmux plugins installed"
-}
-
 # Stow dotfiles
 stow_dotfiles() {
     print_warning "Stowing dotfiles..."
     cd "$DOTFILES_DIR"
-    stow -t "$HOME" kitty mise nvim opencode rex tmux zsh
+    stow -t "$HOME" mise nvim opencode rex zsh
     print_status "Dotfiles stowed"
 }
 
@@ -141,7 +124,6 @@ main() {
     install_zsh_plugins
     stow_dotfiles
     install_mise_tools
-    install_tpm
 
     echo ""
     echo "================================"

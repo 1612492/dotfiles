@@ -4,11 +4,10 @@ Personal macOS dotfiles managed with [GNU Stow](https://www.gnu.org/software/sto
 
 ## What's included
 
-- **Kitty** - main terminal - package dir `kitty/` stows `.config/kitty/` into `~/.config/kitty/`
 - **Mise** - package dir `mise/` stows `.config/mise/` into `~/.config/mise/`
 - **Neovim** - package dir `nvim/` stows `.config/nvim/` into `~/.config/nvim/`
 - **Opencode** - package dir `opencode/` stows `.config/opencode/` into `~/.config/opencode/`
-- **Tmux** - package dir `tmux/` stows `.tmux.conf` into `~/.tmux.conf`
+- **Rex** - package dir `rex/` stows `.config/rex/` into `~/.config/rex/`
 - **Zsh** - package dir `zsh/` stows `.zshrc` into `~/.zshrc` with `mise`, `vi-mode`, `zoxide`, autosuggestions, and syntax highlighting
 - **Homebrew** - Packages and apps defined in `Brewfile`
 
@@ -28,12 +27,10 @@ The install script will:
 4. Install Zsh plugins (autosuggestions, syntax-highlighting)
 5. Stow package dirs into your home directory with GNU Stow
 6. Install `mise` tools from `mise/.config/mise/config.toml` if `mise` is available
-7. Install TPM and tmux plugins
 
 ## Manual steps after installation
 
 1. Restart your shell or run `source ~/.zshrc`
-2. Restart tmux if it was already running so the updated config is reloaded
 
 ## Updating
 
@@ -41,7 +38,7 @@ To re-stow dotfiles after making changes:
 
 ```bash
 cd ~/dotfiles
-stow -t "$HOME" kitty mise nvim opencode tmux zsh
+stow -t "$HOME" mise nvim opencode rex zsh
 ```
 
 To update mise-managed tools:
