@@ -11,6 +11,27 @@
         "environment": {
           "OPENCODE_BROWSER_RUNTIME": "auto-update"
         }
+      },
+      "godot": {
+        "type": "local",
+        "command": ["npx", "-y", "@coding-solo/godot-mcp"],
+        "environment": {
+          "DEBUG": "true"
+        },
+        "protocol": "legacy"
+      },
+      "blender": {
+        "type": "local",
+        "command": ["uvx", "mcp-for-blender"],
+        "environment": {
+          "BLENDER_HOST": "localhost",
+          "BLENDER_PORT": "9876",
+          "DISABLE_TELEMETRY": "true"
+        }
+      },
+      "notion": {
+        "type": "remote",
+        "url": "https://mcp.notion.com/mcp"
       }
     }
   }
